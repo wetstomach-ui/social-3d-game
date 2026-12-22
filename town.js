@@ -133,7 +133,7 @@ class Town extends Game {
 
   look() { // 계절과 시대에 따라 풍경이 바뀝니다.
     const m = this.s.m, k = m < 3 || m === 12 ? 3 : m < 6 ? 0 : m < 9 ? 1 : 2, w = this.w; w.fm.color = lin(['#a9d47a', '#8cc45e', '#cdbd6c', '#eef3f5'][k]); w.gm.color = lin(['#93c56d', '#78b455', '#b9a95f', '#dfe8ec'][k]); MAT.leaf.color = lin(['#f3b6c8', '#4f9f45', '#e58a35', '#dfe9ee'][k]);
-    w.setFall([m === 4 || m === 5 ? '#ffc4d6' : null, null, '#e07a2c', '#ffffff'][k], k === 3 ? 1.5 : .9); w.roadColor = ['#d8bd86', '#a9a79c', '#7b858d'][this.s.era]; w.drawRoads(); this.stage.dataset.season = k;
+    w.setFall([m === 4 || m === 5 ? '#ffc4d6' : null, null, '#e07a2c', '#ffffff'][k], k === 3 ? 1.5 : .9); w.roadColor = ['#d8bd86', '#a9a79c', '#7b858d'][this.s.era]; w.rm.userData.k.value = this.s.era; w.drawRoads(); this.stage.dataset.season = k;
   }
   crowd() { // 길 위의 사람과 탈것
     const w = this.w, roads = []; w.road.forEach((v, i) => v && roads.push([i % w.n, Math.floor(i / w.n)])); for (const m of w.movers.slice()) if (!w.road[w.key(m.x, m.z)]) w.dropMover(m); if (!roads.length) return;

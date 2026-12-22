@@ -108,7 +108,7 @@ function report() {
 
 // ───── 설정 ─────
 function settings(game) {
-  const m = modal(`<h2>설정</h2><div class="set"><label><input type="checkbox" id="op-s" ${Opt.sound ? 'checked' : ''}> 효과음 켜기</label><label><input type="checkbox" id="op-l" ${Opt.low ? 'checked' : ''}> 가벼운 화면 (오래된 컴퓨터, 다음에 게임을 열 때 바뀌어요)</label></div>
+  const m = modal(`<h2>설정</h2><div class="set"><label><input type="checkbox" id="op-s" ${Opt.sound ? 'checked' : ''}> 효과음 켜기</label><label><input type="checkbox" id="op-l" ${Opt.low ? 'checked' : ''}> 가벼운 화면 (오래된 컴퓨터, 새로고침하면 바뀌어요)</label></div>
   <h3>문제 나올 단원</h3><div class="set">${Object.entries(UNITS).map(([k, v]) => `<label><input type="checkbox" data-u="${k}" ${Opt.units.includes(+k) ? 'checked' : ''}> ${v}</label>`).join('')}</div>${game ? '<h3>처음부터 다시</h3><button class="ghost danger" id="op-r">이 게임 새로 시작하기</button>' : ''}`);
   $('#op-s', m.el).onchange = e => { Opt.sound = e.target.checked; saveOpt(); }; $('#op-l', m.el).onchange = e => { Opt.low = e.target.checked; saveOpt(); };
   m.el.querySelectorAll('[data-u]').forEach(b => b.onchange = () => { const u = [...m.el.querySelectorAll('[data-u]:checked')].map(e => +e.dataset.u); if (!u.length) { b.checked = true; return toast('단원을 하나는 골라야 해요.', 1); } Opt.units = u; Quiz.bag = []; saveOpt(); });
