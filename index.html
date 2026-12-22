@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>3학년 사회 3D 게임</title>
+<meta name="claude:search" content="초등학교 3학년 사회 문제를 풀며 즐기는 3D 교육 게임 두 가지. 시간마을 키우기는 옛날 고을을 오늘날 도시로 키우는 성장형 시뮬레이션이고, 사회랜드 타이쿤은 문제를 풀어 번 돈으로 놀이공원을 짓고 직접 타 보는 경영 게임이다. 나만의 문제 만들기와 학습 기록이 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <header><h1>3학년 사회 3D 게임</h1><nav><button id="h-make">문제 만들기</button><button id="h-log">학습 기록</button><button id="h-set">설정</button></nav></header>
+  <div class="pick">
+    <a href="#town" class="town"><img id="art-town" alt="초가집, 기차역, 아파트가 함께 있는 마을 모형"><div><h2>시간마을 키우기</h2><p>옛날 고을을 오늘날 도시로 키워요. 달마다 명절을 만나고 주민의 부탁을 들어주세요.</p><span class="play">마을로 가기</span></div></a>
+    <a href="#park" class="park"><img id="art-park" alt="롤러코스터와 관람차가 있는 놀이공원 모형"><div><h2>사회랜드 타이쿤</h2><p>연구소 문제를 풀어 놀이공원을 지어요. 롤러코스터에 직접 타 볼 수도 있어요.</p><span class="play">공원으로 가기</span></div></a>
+  </div>
+</main>
+<div id="game" hidden></div>
+<noscript>게임을 하려면 자바스크립트를 켜 주세요.</noscript>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="questions.js"></script>
+<script src="ui.js"></script>
+<script src="engine.js"></script>
+<script src="models.js"></script>
+<script src="town.js"></script>
+<script src="park.js"></script>
+<script>
+const App = {
+  now: null,
+  open(id) {
+    if (this.now) { this.now = null; }
+    document.querySelectorAll('.modal,.confetti').forEach(e => e.remove());
+    const root = document.getElementById('game'), home = document.getElementById('home'); home.hidden = !!id; root.hidden = !id; root.className = id || ''; document.body.className = id || '';
+    if (!id) { this.art(); return; }
+    this.now = new (id === 'town' ? Town : Park)(root);
+  },
+  art() {
+    if (this.done) return; this.done = true; MAT.leaf.color = lin('#5fb04e'); const p = Math.PI;
+    $('#art-town').src = Studio.diorama([['house0', -4.3, 1.6, .3], ['house0', -3, 2.9, .5], ['learn0', -3.3, -.6, .4], ['com0', -5.2, .2], ['farm0', -1.7, 3.6], ['farm0', -1.7, 4.6], ['cart', -2, 2, 1.2, 1.5], ['move1', -.2, 1, 0, 1.25], ['com1', 1.2, 3.1, .1], ['house1', 0, -1.6], ['house1', -1.3, -2.6], ['house2', 2.4, -2.6, 0, 1.2], ['house2', 3.6, -1.6, 0, 1.2], ['house2', 1.3, -3.7, 0, 1.2], ['move2', 3.6, 1.2, -.3, 1.1], ['com2', 4.9, -.2], ['bus', 2.7, 3.6, 1.3, 1.5], ['health2', 3, -4.2, 0, .8], ['d_tree', -5, -1.6], ['d_tree', -3.8, -3], ['d_tree', .3, 4.9], ['d_tree', 4.6, 2.9], ['d_jang', -4.2, 3.4, .5, 1.1], ['d_flower', 2.2, 4.8], ['old0', -2.7, 4.3, .5, 2], ['old1', -3.6, 3.7, .3, 2], ['new1', 1.7, 4.2, 0, 2], ['new4', 3.5, 3.3, -.4, 2]], 1000, 760, '#a5cf74', '#c98d56');
+    $('#art-park').src = Studio.diorama([['coaster', -1.4, -2.3, 0, 1.05], ['wheel', 3.9, -2.3, -.25, 1.2], ['carousel', -3.4, 2.4, .2, 1.05], ['drop', 2, -4, 0, 1], ['viking', 3.6, 1.2, -.35, .95], ['teacup', .3, 2.2], ['gate', .4, 5.2, 0, .95], ['pizza', 2.6, 3.5, -.2], ['tteok', 3.6, 3.2, -.3], ['taco', -1.4, 4.2, .15], ['balloon', -5, -.2, 0, .8], ['p_tree', 5.4, .4], ['p_tree', -5, 1.2], ['p_flower', 1.6, 4.6], ['p_flower', -.8, 5], ['new0', .3, 3.7, 0, 2], ['new2', .9, 3.9, .4, 2], ['new5', -2.4, 4.7, .3, 2], ['new3', 2.2, 2.6, -.4, 2]], 1000, 760, '#9edb7c', '#ff8a2a'); Studio.end();
+  },
+  route() { const id = location.hash.slice(1), v = id === 'town' || id === 'park' ? id : ''; if (this.now) { if (this.now.id === v) return; this.now.stop(); this.now = null; } this.open(v); }
+};
+if (!window.THREE) document.getElementById('home').insertAdjacentHTML('beforeend', '<p class="nonet">3D 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</p>');
+else {
+  $('#h-make').onclick = () => questionMaker(); $('#h-log').onclick = report; $('#h-set').onclick = () => settings();
+  addEventListener('hashchange', () => App.route());
+  Promise.race([document.fonts ? document.fonts.load('46px Jua', '사회랜드 우체국') : 0, new Promise(r => setTimeout(r, 1500))]).catch(() => {}).then(() => App.route());
+}
+</script>
+</body>
+</html>
